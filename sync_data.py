@@ -17,6 +17,10 @@ PROJECTS = {
         "name": "Dự án CC HC Signature Tower",
         "path": os.path.join(BASE_DIR, "DỤ ÁN CC HC SIGNATURE", "HO_SO_DU_LIEU_DU_AN_HC_SIGNATURE.md"),
     },
+    "an_hoa_thinh": {
+        "name": "Dự án KDC An Hòa Thịnh (NHC)",
+        "path": os.path.join(BASE_DIR, "QUẢN LÝ DỰ ÁN AN HOA THỊNH (NHC)", "HO_SO_DU_LIEU_DU_AN_AN_HOA_THINH.md"),
+    },
 }
 
 data = {}
