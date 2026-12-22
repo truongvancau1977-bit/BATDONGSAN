@@ -21,6 +21,10 @@ PROJECTS = {
         "name": "Dự án KDC An Hòa Thịnh (NHC)",
         "path": os.path.join(BASE_DIR, "QUẢN LÝ DỰ ÁN AN HOA THỊNH (NHC)", "HO_SO_DU_LIEU_DU_AN_AN_HOA_THINH.md"),
     },
+    "luat_su_rieng_bds": {
+        "name": "Luật sư riêng BĐS (Kho pháp lý)",
+        "path": os.path.join(BASE_DIR, "LUẬT SƯ RIÊNG BĐS", "HO_SO_DU_LIEU_LUAT_SU_RIENG_BDS.md"),
+    },
 }
 
 data = {}

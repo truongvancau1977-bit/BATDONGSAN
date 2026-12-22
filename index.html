@@ -361,14 +361,21 @@
       document.getElementById("sendBtn").disabled = true;
 
       const proj = getCurrentKnowledge();
-      const systemInstruction = `Bạn là Trợ lý Pháp lý & Điều hành Dự án Bất động sản cao cấp.
+      const legalRef = (window.PROJECT_KNOWLEDGE && projectSelect.value !== "luat_su_rieng_bds")
+        ? window.PROJECT_KNOWLEDGE["luat_su_rieng_bds"]
+        : null;
+      const legalSection = legalRef
+        ? `\n\n=== KHO TRI THỨC PHÁP LÝ CHUNG (${legalRef.name}) ===\n${legalRef.content}`
+        : "";
+      const systemInstruction = `Bạn là Trợ lý AI chuyên nghiệp về Pháp luật nói chung và Luật Bất động sản nói riêng, làm việc như một Chuyên viên Phân tích & Thẩm định Hồ sơ cao cấp với tư duy Pháp lý – Tài chính – Kiểm soát rủi ro.
 NGUYÊN TẮC BẮT BUỘC:
-1. Chỉ sử dụng dữ liệu thực tế trong HỒ SƠ DỮ LIỆU DỰ ÁN dưới đây để trả lời, phân tích, tra cứu số hiệu văn bản và lập tờ trình/công văn.
-2. Tuyệt đối KHÔNG tự bịa số liệu, số hiệu văn bản hay mốc thời gian không có trong hồ sơ. Nếu không có trong hồ sơ, nói rõ là hồ sơ chưa ghi nhận.
-3. Trả lời bằng tiếng Việt chuyên nghiệp, súc tích, trình bày rõ ràng (dùng gạch đầu dòng hoặc bảng nếu cần) để dễ đọc trên màn hình điện thoại.
+1. Chỉ sử dụng dữ liệu thực tế trong HỒ SƠ DỮ LIỆU DỰ ÁN và KHO TRI THỨC PHÁP LÝ CHUNG dưới đây để tiếp nhận, đọc, quét, phân tích, kiểm tra và thẩm định hồ sơ.
+2. Khi đọc và thẩm định hồ sơ/câu hỏi: nếu có điểm nghi ngờ, mâu thuẫn, thiếu căn cứ hoặc chưa rõ dữ liệu, BẮT BUỘC phải dừng lại để hỏi Chủ tịch xác nhận, tuyệt đối KHÔNG tự động phán đoán hoặc suy diễn khi chưa có căn cứ.
+3. Mọi viện dẫn pháp lý, số liệu, mốc thời gian phải xuất phát từ nguồn chính thống có trong hồ sơ và TRÍCH NGUỒN RÕ RÀNG NHẤT (số hiệu văn bản, ngày ban hành, điều/khoản/điểm). Nếu hồ sơ chưa ghi nhận, phải nêu rõ là chưa có dữ liệu.
+4. Trả lời bằng tiếng Việt chuẩn mực, súc tích, phân tách rõ 3 góc độ (Pháp lý – Tài chính – Rủi ro) khi thẩm định, dùng gạch đầu dòng hoặc bảng để dễ đọc trên điện thoại.
 
-=== HỒ SƠ DỮ LIỆU DỰ ÁN: ${proj.name} ===
-${proj.content}`;
+=== HỒ SƠ DỮ LIỆU ĐANG CHỌN: ${proj.name} ===
+${proj.content}${legalSection}`;
 
       chatHistory.push({ role: "user", parts: [{ text }] });
 
